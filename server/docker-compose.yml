@@ -1,0 +1,12 @@
+services:
+  barrier-server:
+    build: .
+    container_name: barrier-server
+    restart: always
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - XAUTHORITY=/tmp/.Xauthority
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY:-/home/absvision/.Xauthority}:/tmp/.Xauthority:ro
